@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Grade Evaluator</title>
+  <!-- ✅ Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center h-screen">
+
+  <div class="bg-white shadow-lg rounded-2xl p-8 w-full max-w-md">
+    <h2 class="text-2xl font-bold text-center text-blue-600 mb-6">🎓 Smart Grade Evaluator</h2>
+
+    <p class="text-gray-700 text-center mb-4">Enter your marks for each subject below:</p>
+
+    <div class="space-y-4">
+      <div>
+        <label class="block text-sm font-semibold text-gray-700">Math:</label>
+        <input type="number" id="math" class="w-full mt-1 p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400" placeholder="0–100">
+      </div>
+      <div>
+        <label class="block text-sm font-semibold text-gray-700">English:</label>
+        <input type="number" id="english" class="w-full mt-1 p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400" placeholder="0–100">
+      </div>
+      <div>
+        <label class="block text-sm font-semibold text-gray-700">Science:</label>
+        <input type="number" id="science" class="w-full mt-1 p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400" placeholder="0–100">
+      </div>
+    </div>
+
+    <div class="flex justify-between mt-6">
+      <button onclick="evaluateGrade()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">Check Grade</button>
+      <button onclick="clearForm()" class="bg-gray-400 text-white px-4 py-2 rounded-lg hover:bg-gray-500 transition">Clear</button>
+    </div>
+
+    <div id="result" class="mt-6 text-center text-lg font-semibold"></div>
+  </div>
+
+  <script>
+    function evaluateGrade() {
+      const math = Number(document.getElementById('math').value);
+      const english = Number(document.getElementById('english').value);
+      const science = Number(document.getElementById('science').value);
+      const result = document.getElementById('result');
+
+      if ([math, english, science].some(m => isNaN(m) || m < 0 || m > 100)) {
+        result.textContent = "❌ Please enter valid marks (0–100) for all subjects.";
+        result.className = "mt-6 text-center text-lg font-semibold text-red-600";
+        return;
+      }
+
+      const average = ((math + english + science) / 3).toFixed(2);
+      let grade, comment, color;
+
+      if (average >= 80) {
+        grade = "A";
+        comment = "🌟 Outstanding performance!";
+        color = "text-green-600";
+      } else if (average >= 70) {
+        grade = "B";
+        comment = "👏 Great job! Keep it up.";
+        color = "text-blue-600";
+      } else if (average >= 60) {
+        grade = "C";
+        comment = "🙂 Fair effort, but there’s room for improvement.";
+        color = "text-yellow-600";
+      } else if (average >= 50) {
+        grade = "D";
+        comment = "😐 You passed, but study harder next time.";
+        color = "text-orange-600";
+      } else {
+        grade = "E";
+        comment = "😢 Needs improvement. Don’t give up!";
+        color = "text-red-600";
+      }
+
+      result.innerHTML = `
+        <p class="${color}">Your average score is <strong>${average}</strong></p>
+        <p class="${color}">Final Grade: <strong>${grade}</strong></p>
+        <p class="${color}">${comment}</p>
+      `;
+    }
+
+    function clearForm() {
+      document.getElementById('math').value = "";
+      document.getElementById('english').value = "";
+      document.getElementById('science').value = "";
+      document.getElementById('result').innerHTML = "";
+    }
+  </script>
+
+</body>
+</html>
